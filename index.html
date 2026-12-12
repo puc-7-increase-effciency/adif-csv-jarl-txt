@@ -3533,7 +3533,7 @@ $('#hlcopy').onclick=()=>qsos.length&&copy(hamlog(),$('#hlmsg'));
 /* 入力必須の項目（JARL電子ログサマリーシートの必須項目。日付は自動で入ります） */
 const REQ=old=>old?['CONTESTNAME','CATEGORYCODE','CATEGORYNAME','CALLSIGN','SENTNO','ADDRESS','NAME','LICENSECLASS','POWER','OATH','SIGNATURE']:['CONTESTNAME','CATEGORYCODE','CALLSIGN','SENTNO','ADDRESS','NAME','POWER','OATH','SIGNATURE'];
 function checkJ(r){const f=$('#f-jarl'),v=n=>(f[n]?.value||'').trim(),old=v('VER')==='R1.0',P=[];
-  const miss=REQ(old).filter(k=>f[k]&&!(k==='SIGNATURE'?v(k)||v('NAME'):k==='SENTNO'?sentReady():v(k))).map(k=>({CONTESTNAME:'コンテスト名',CATEGORYCODE:'部門コード',CATEGORYNAME:'部門名',CALLSIGN:'コールサイン',SENTNO:'送信コンテストナンバー',ADDRESS:'住所',NAME:'氏名',LICENSECLASS:'免許の種類',POWER:'空中線電力',OATH:'宣誓文',SIGNATURE:'署名'})[k]);if(miss.length)P.push('未入力: '+miss.join('、'));
+  const miss=REQ(old).filter(k=>f[k]&&!(k==='SIGNATURE'?v(k)||v('NAME'):k==='SENTNO'?sentReady():v(k))).map(k=>({CONTESTNAME:'コンテスト名',CATEGORYCODE:'部門コード',CATEGORYNAME:'部門名',CALLSIGN:'コールサイン',SENTNO:'送信コンテストナンバー',ADDRESS:'住所',NAME:'氏名',LICENSECLASS:'免許の種類',POWER:'空中線電力',OATH:'宣誓文',SIGNATURE:'署名'})[k]);miss.forEach(m=>P.push(m+'が未入力です'));
   if(v('EMAIL')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('EMAIL')))P.push('メールアドレスの形が正しくありません');
   if(v('POWER')&&!/^\d+(\.\d+)?$/.test(v('POWER').normalize('NFKC')))P.push('空中線電力は数字（W）で入力してください');
   if(v('CALLSIGN')){const my=[...new Set(qsos.map(q=>callInfo(q.mycall||'').base).filter(Boolean))];const c=callInfo(v('CALLSIGN')).base;
