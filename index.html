@@ -3363,7 +3363,7 @@ function parseList(txt){
 function rebuildHq(){
   const add=parseList($('#hqpaste').value.toUpperCase());hq=new Set([...HQDEF,...add]);
   const extra=[...add].filter(c=>!HQDEF.has(c)).length;
-  $('#hqinfo').textContent=`組み込みリスト ${HQDEF.size.toLocaleString()}局`+(extra?`＋追加 ${extra}局`:'')+`：計 ${hq.size.toLocaleString()}局をNにします`;
+  $('#hqinfo').textContent=`hQSL対応局リスト ${HQDEF.size.toLocaleString()}局`+(extra?`＋追加 ${extra}局`:'')+`：計 ${hq.size.toLocaleString()}局をNにします`;
   searchHq()}
 function searchHq(){const el=$('#hqres'),q=$('#hqq').value.trim().toUpperCase();if(!q){el.textContent='';return}
   const base=callInfo(q).base,m=[...hq].filter(c=>c.includes(q)).sort();
